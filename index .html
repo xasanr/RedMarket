@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium Freelance Platform</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#000;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+z-index:1000;
+}
+
+.logo{
+font-size:26px;
+color:#ff2e2e;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+margin:0 12px;
+text-decoration:none;
+cursor:pointer;
+}
+
+nav a:hover{
+color:#ff2e2e;
+}
+
+.page{
+display:none;
+padding:120px 40px;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+/* hero */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero span{
+color:#ff2e2e;
+}
+
+.btn{
+background:#ff2e2e;
+border:none;
+padding:12px 28px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:red;
+}
+
+/* cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:#1a1a1a;
+padding:25px;
+border-radius:12px;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:#220000;
+}
+
+.card img{
+width:90px;
+height:90px;
+border-radius:50%;
+}
+
+/* projects */
+
+.project{
+background:#111;
+padding:25px;
+border-left:4px solid #ff2e2e;
+margin-bottom:20px;
+}
+
+/* admin */
+
+.admin-box{
+background:#111;
+padding:25px;
+margin-bottom:20px;
+border-radius:8px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#000;
+border:1px solid #333;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">RedMarket</div>
+
+<nav>
+<a onclick="openPage('home')">Home</a>
+<a onclick="openPage('freelancers')">Freelancers</a>
+<a onclick="openPage('projects')">Projects</a>
+<a onclick="openPage('admin')">Admin</a>
+</nav>
+
+</header>
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<div class="hero">
+
+<div>
+
+<h1>Hire <span>Elite</span> Freelancers</h1>
+
+<p>Modern freelance platform for global projects.</p>
+
+<button class="btn">Start Project</button>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" width="400">
+
+</div>
+
+</div>
+
+<!-- FREELANCERS -->
+
+<div id="freelancers" class="page">
+
+<h1>Top Freelancers</h1>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<h3>Joseph</h3>
+<p>iOS Developer</p>
+</div>
+
+<div class="card">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h3>Anna</h3>
+<p>UI Designer</p>
+</div>
+
+<div class="card">
+<img src="https://randomuser.me/api/portraits/men/12.jpg">
+<h3>Thomas</h3>
+<p>Full Stack</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PROJECTS -->
+
+<div id="projects" class="page">
+
+<h1>Latest Projects</h1>
+
+<div class="project">
+<h3>Mobile App Development</h3>
+<p>Need React Native developer for delivery app.</p>
+</div>
+
+<div class="project">
+<h3>AI Startup Website</h3>
+<p>Looking for modern UI designer.</p>
+</div>
+
+<div class="project">
+<h3>Ecommerce Platform</h3>
+<p>Full stack developer required.</p>
+</div>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="admin" class="page">
+
+<h1>Admin Panel</h1>
+
+<div class="admin-box">
+
+<h3>Add Project</h3>
+
+<input placeholder="Project title">
+
+<input placeholder="Project description">
+
+<button class="btn" onclick="alert('Project Added')">Add</button>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Statistics</h3>
+
+<p>Users: 12,000</p>
+<p>Projects: 4,500</p>
+<p>Freelancers: 2,100</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openPage(id){
+
+var pages=document.getElementsByClassName("page");
+
+for(var i=0;i<pages.length;i++){
+
+pages[i].className="page";
+
+}
+
+document.getElementById(id).className="page active";
+
+}
+
+</script>
+
+</body>
+</html>
